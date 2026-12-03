@@ -1,5 +1,6 @@
 cask "oxideterm" do
   arch arm: "arm64", intel: "x64"
+  cli_arch = on_arch_conditional arm: "aarch64", intel: "x86_64"
 
   version "2.5.0"
   sha256 arm:   "88cf1b2f1bebf1cc5f801ff18e413226db03125f82b1805da44ffe9a176ec67f",
@@ -15,9 +16,11 @@ cask "oxideterm" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :ventura
 
   app "OxideTerm.app"
+  binary "#{appdir}/OxideTerm.app/Contents/Resources/cli-bin/#{cli_arch}-apple-darwin/oxideterm"
 
   zap trash: [
     "~/Library/Application Support/com.oxideterm.app",
