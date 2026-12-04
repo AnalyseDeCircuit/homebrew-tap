@@ -8,8 +8,8 @@ cask "oxideterm" do
 
   url "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v#{version}/OxideTerm_#{version}_macos_#{arch}.dmg"
   name "OxideTerm"
-  desc "Local-first SSH workspace with a pure Rust SSH stack"
-  homepage "https://github.com/AnalyseDeCircuit/oxideterm"
+  desc "SSH client and terminal emulator"
+  homepage "https://oxideterm.app/"
 
   livecheck do
     url :url
